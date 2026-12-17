@@ -13,6 +13,6 @@ Then start the server with node index.js.
 # Things to note
 The server crashes when you hit Ctrl+C. This is because the "stop" callback (defined in src/helpers.js) just assumes the variable "socket" exists.
 # Special thanks
-- [1024x2](https://gitlab.com/1024x2) and @wompscode (then nekofurball) for the original project
+- [1024x2](https://gitlab.com/1024x2) and phoebe ([@wompscode](https://github.com/wompscode)) (then nekofurball) for the original project
 - [jankenpopp](http://jankenpopp.com) and [zombectro](https://zombect.ro/) for creating Windows93 and Trollbox.
-- vicky (@paperluigis), Khysnik, mewhenthe et al., for creating rmtrollbox.
+- vicky ([@paperluigis](https://github.com/paperluigis)), Khysnik, mewhenthe et al., for creating rmtrollbox.
