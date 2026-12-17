@@ -1,10 +1,10 @@
-const moment = require("moment");
-const low = require("lowdb");
-const FileSync = require("lowdb/adapters/FileSync");
+import moment from "moment";
+import low from "lowdb";
+import FileSync from "lowdb/adapters/FileSync.js";
 const adapter = new FileSync("bans.json");
 const db = low(adapter);
 
-module.exports = (socket, conn) => {
+export default function handler (socket, conn) {
   function banKick(id, baninfo) {
     function msg(text) {
       socket.to(id).emit("message", {

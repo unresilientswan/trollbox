@@ -159,7 +159,7 @@
     var trollbox_nick_btn = document.getElementById('trollbox_nick_btn');
     var trollbox_input = document.getElementById('trollbox_input');
 
-    var socket = io('{{{{{{PUTHOSTHEREPLSSSSS}}}}}}');
+    var socket = io();
 
     var pseudo = $store.get('.config/trollbox/nick') || '';
     var color = $store.get('.config/trollbox/color') || '';

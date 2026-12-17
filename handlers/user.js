@@ -1,11 +1,12 @@
-const fs = require("fs");
-const motd = fs.readFileSync(__dirname + "/../motd.txt", "utf-8").split("\n");
-const he = require("he");
-const generate = require("string-to-color");
-const isColor = require("is-color");
+import fs from "fs";
+const motd = fs.readFileSync(import.meta.dirname + "/../motd.txt", "utf-8").split("\n");
+import he from "he";
+import generate from "string-to-color";
+import isColor from "is-color";
 
-module.exports = (socket, conn, users, sendSysMsg) => {
-  var banh = require("./ban.js")(socket, conn, users, sendSysMsg);
+const banhmodule = await import('./ban.js'); 
+export default function handler (socket, conn, users, sendSysMsg) {
+  var banh = banhmodule.default(socket, conn, users, sendSysMsg);
 
   function updateUsers() {
     var cleanedUsers = {};

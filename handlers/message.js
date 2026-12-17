@@ -1,10 +1,12 @@
-const he = require("he");
-const fs = require("fs");
-const msgs = fs.readFileSync(__dirname + "/../idiotmessages.txt", "utf-8").split("\n").filter((e) => e != "");
-const xss = require("xss");
+import he from "he";
+import fs from "fs";
+const msgs = fs.readFileSync(import.meta.dirname + "/../idiotmessages.txt", "utf-8").split("\n").filter((e) => e != "");
+import xss from "xss";
 
-module.exports = (socket, conn, users, sendSysMsg, sendGlobalSysMsg) => {
-  const banh = require("./ban.js")(socket, conn, users, sendSysMsg);
+const banhmodule = await import('./ban.js'); 
+
+export default function handler (socket, conn, users, sendSysMsg, sendGlobalSysMsg) {
+  const banh = banhmodule.default(socket, conn, users, sendSysMsg);
 
   var htmlname = (user) => `<span style="color:${user.color.split("\"")[0].split(";")[0]}">${he.encode(user.nick)}${bot()}</span>`;
   var bot = () => users[conn.id].bot ? " <b style='border:1px #f4f142 solid;border-radius:10px;background-color:#f4f142;color:#000;text-overflow:unset;'>BOT</b>" : "";

@@ -1,3 +1,12 @@
-# DO NOT USE THIS VERSION OF TROLLBOX++. It has a bug where it can use lots of RAM when spammed. Check the v2 branch for a rewrite. (WIP)
-# Trollbox++
-Trollbox++ is a trollbox server with some extra stuff.
+# Trollbox
+This is a fork of [Trollbox++ v1](https://gitlab.com/1024x2/tbpp). It is currently in development.
+The current priority is to clean up the code, in preparation to rewrite the code to TypeScript.
+# To-do
+- [x] Convert to ESM
+- [ ] Clean up the absolute tornado shitstorm that is the code
+- [ ] Rewrite to TypeScript
+- [ ] Add back in the missing features (such as HTTPS...)
+# Usage
+Move config.example.ini to config.ini. Set your port in tbpp and then go over to webclient. Set the port there to "same" (without quotes, otherwise everything breaks) and set usehttps to false.
+
+Then start the server with node index.js.

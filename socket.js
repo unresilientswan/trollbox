@@ -1,15 +1,15 @@
-const io = require("socket.io");
-const http = require("http");
-const https = require("https");
-const readline = require("readline");
-const fs = require("fs");
+import io from "socket.io";
+import http from "http";
+import https from "https";
+import readline from "readline";
+import fs from "fs";
 var users = [];
 var nopehandler = (req, res) => {
   res.writeHead(200, {"Content-Type": "text/plain"});
   res.end("no");
 };
 
-module.exports = (app) => {
+export async function createSocket(app) {
   var socket;
 
   if (config.webclient.port == "same" && config.webclient.enabled) {
@@ -49,7 +49,7 @@ module.exports = (app) => {
     });
   }
 
-  socket.on("connection", (conn) => {
+  socket.on("connection", async (conn) => {
     function sendSysMsg(text) {
       conn.emit("message", {
         date: Date.now(),
@@ -60,12 +60,14 @@ module.exports = (app) => {
       });
     }
 
-    function loadHandler(name) {
-      return require("./handlers/" + name + ".js")(socket, conn, users, sendSysMsg, sendGlobalSysMsg);
+    async function loadHandler(name) {
+      const module = await import("./handlers/" + name + ".js");
+      const handler = module.default
+      return handler(socket, conn, users, sendSysMsg, sendGlobalSysMsg);
     }
 
-    var usrh = loadHandler("user");
-    var msgh = loadHandler("message");
+    var usrh = await loadHandler("user");
+    var msgh = await loadHandler("message");
 
     usrh.cleanUpDeadConnections();
     usrh.handleConnection();
@@ -75,6 +77,7 @@ module.exports = (app) => {
     });
 
     conn.on("user joined", (nick, color, style, password) => {
+      console.log("user joined")
       usrh.handleJoin(nick, color, style, password);
     });
 
@@ -137,7 +140,7 @@ module.exports = (app) => {
       }
     });
 
-    rl.on("line", (line) => {
+    rl.on("line", async (line) => {
       var argv = line.trim().split(" ");
       var banh;
 
@@ -184,7 +187,8 @@ module.exports = (app) => {
           console.log(argv[1] + " isn't a valid id.");
           break;
         }
-        banh = require("./handlers/ban.js")(socket, socket.sockets.connected[argv[1]]);
+        var banhmodule = await import('./handlers/ban.js');
+        banh = banhmodule.default(socket, socket.sockets.connected[argv[1]]);
         banh.ban(argv[1], users[argv[1]].ip, argv.slice(3).join(" "), parseInt(argv[2]));
         console.log("Banned " + users[argv[1]].nick + ".");
         break;
@@ -193,12 +197,14 @@ module.exports = (app) => {
           console.log(argv[1] + " isn't a valid id.");
           break;
         }
-        banh = require("./handlers/ban.js")(socket, socket.sockets.connected[argv[1]]);
+        var banhmodule = await import('./handlers/ban.js');
+        banh = banhmodule.default(socket, socket.sockets.connected[argv[1]]);
         banh.ban(argv[1], users[argv[1]].ip, argv.slice(2).join(" "));
         console.log("Permabanned " + users[argv[1]].nick + ".");
         break;
       case "unban":
-        banh = require("./handlers/ban.js")(socket, socket.sockets.connected[argv[1]]);
+        var banhmodule = await import('./handlers/ban.js');
+        banh = banhmodule.default(socket, socket.sockets.connected[argv[1]]);
         if (banh.unban(argv[1])) {
           console.log("Unbanned " + argv[1] + ".");
         } else {
@@ -206,7 +212,8 @@ module.exports = (app) => {
         }
         break;
       case "bans":
-        banh = require("./handlers/ban.js")(socket, socket.sockets.connected[argv[1]]);
+        var banhmodule = await import('./handlers/ban.js');
+        banh = banhmodule.default = require("./handlers/ban.js")(socket, socket.sockets.connected[argv[1]]);
         var bans = banh.listBans();
         if (bans.length > 0) {
           console.log("IP                                     | REASON");
