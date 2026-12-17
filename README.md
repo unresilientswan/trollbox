@@ -10,3 +10,5 @@ The current priority is to clean up the code, in preparation to rewrite the code
 Move config.example.ini to config.ini. Set your port in tbpp and then go over to webclient. Set the port there to "same" (without quotes, otherwise everything breaks) and set usehttps to false.
 
 Then start the server with node index.js.
+# Things to note
+The server crashes when you hit Ctrl+C. This is because the "stop" callback (defined in src/helpers.js) just assumes the variable "socket" exists.
